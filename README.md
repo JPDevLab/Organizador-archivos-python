@@ -72,4 +72,4 @@ Si quieres organizar cualquier carpeta simplemente escribiendo el comando 'organ
 
 ---
 
-**Author / Autor:** [Pablito248] - V1.0
+**Author / Autor:** [JPDevLab] - V1.0
