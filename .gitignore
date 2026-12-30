@@ -1,5 +1,9 @@
 *.bat
+!organizar.bat
 cs/
 pruebas/
 py/
 txt/
+__pycache__/
+.pytest_cache/
+.venv/
