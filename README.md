@@ -4,72 +4,164 @@
 
 ---
 
-## English Version
+## English
 
-A lightweight Python utility that scans a working directory, dynamically creates sub-folders based on file types, and safely moves files to keep your workspace clean.
+CLI tool written in Python to organize files in a directory by extension.
 
-### Features
-* Automatic Sorting: Detects file extensions automatically and creates corresponding folders (e.g., pdf, jpg, txt).
-* Safe Execution: The script includes a failsafe to prevent it from moving or organizing itself.
-* Global Command (Windows): Can be configured to run from any directory using a simple custom command in the terminal.
+### Current features
 
-### Prerequisites
-* Python 3.x installed on your system.
-* Standard Python libraries used (os, shutil), so no external dependencies are required.
+- Scans a directory and groups files into folders based on their extension.
+- Supports files without extension (`sin_extension`).
+- `--dry-run` mode to preview changes without moving files.
+- Conflict handling when a destination file already exists: `rename` (default), `skip`, or `error`.
+- Avoids overwriting files by generating a safe name (`name (1).ext`, etc.) when using `rename`.
+- Skips files that are already in their category folder.
 
-### How to Use
+### Requirements
 
-#### Option 1: Direct Execution
-1. Open your terminal or command prompt.
-2. Navigate to the messy folder you want to organize:
-   cd path/to/your/messy/folder
-3. Run the script by providing its absolute path:
-   python "C:\Path\To\Your\Script\organizador.py"
+- Python 3.x
+- No external runtime dependencies (standard library only)
 
-#### Option 2: Global Command (Windows Setup)
-If you want to organize any folder by simply typing the command 'organizar' in your terminal, follow these steps:
-1. Create a file named 'organizar.bat' in the same directory as your Python script with the following code:
-   @echo off
-   python "C:\Path\To\Your\Script\organizador.py"
-2. Open the Windows Start Menu and search for "Environment Variables".
-3. Click on "Edit the system environment variables" and find the "Path" variable.
-4. Add the absolute path to the folder containing your .bat and .py files.
-5. Restart your terminal. Now you can navigate to any folder and simply type 'organizar' to clean it up!
+### Usage
+
+From the project root:
+
+```bash
+# Preview changes
+python -m organizador.main "C:\path\to\folder" --dry-run
+
+# Organize files
+python -m organizador.main "C:\path\to\folder"
+
+# Conflict policy
+python -m organizador.main "C:\path\to\folder" --on-conflict rename
+python -m organizador.main "C:\path\to\folder" --on-conflict skip
+python -m organizador.main "C:\path\to\folder" --on-conflict error
+```
+
+If no path is provided, the current directory is used.
+
+#### Windows global command
+
+The repository includes `organizar.bat`:
+
+```bat
+@echo off
+python "%~dp0organizador\main.py" %*
+```
+
+To use `organizar` from any folder, add the project folder to your Windows `Path` environment variable and restart the terminal.
+
+```bash
+organizar --dry-run
+organizar "C:\path\to\folder"
+```
+
+### Project structure
+
+```text
+organizador/
+  __init__.py
+  classifier.py   # Extension detection
+  organizer.py    # File discovery, destination resolution, move logic
+  main.py         # CLI
+tests/
+  test_organizer.py
+```
+
+### Tests
+
+```bash
+python -m pytest -q
+```
+
+### Roadmap
+
+- Configurable categories/rules
+- Logging and operation history
+- Undo support
+- Packaging/install via `pip`
 
 ---
 
-## Versión en Español
+## Español
 
-Una utilidad ligera en Python que escanea un directorio de trabajo, crea subcarpetas dinámicamente basándose en los tipos de archivo y mueve los archivos de forma segura para mantener tu espacio de trabajo limpio.
+Herramienta CLI escrita en Python para organizar archivos de un directorio por extensión.
 
-### Características
-* Clasificación automática: Detecta automáticamente las extensiones de los archivos y crea las carpetas correspondientes (ej. pdf, jpg, txt).
-* Ejecución segura: El script incluye una medida de seguridad para evitar moverse u organizarse a sí mismo.
-* Comando global (Windows): Puede configurarse para ejecutarse desde cualquier directorio usando un comando personalizado simple en la terminal.
+### Funcionalidades actuales
+
+- Escanea un directorio y agrupa archivos en carpetas según su extensión.
+- Soporta archivos sin extensión (`sin_extension`).
+- Modo `--dry-run` para previsualizar cambios sin mover archivos.
+- Manejo de conflictos cuando el archivo destino ya existe: `rename` (por defecto), `skip` o `error`.
+- Evita sobrescribir archivos generando un nombre seguro (`nombre (1).ext`, etc.) al usar `rename`.
+- Omite archivos que ya están en su carpeta de categoría.
 
 ### Requisitos
-* Python 3.x instalado en tu sistema.
-* Utiliza librerías estándar de Python (os, shutil), por lo que no requiere dependencias externas.
 
-### Cómo usar
+- Python 3.x
+- Sin dependencias externas en tiempo de ejecución (solo biblioteca estándar)
 
-#### Opción 1: Ejecución directa
-1. Abre tu terminal o símbolo del sistema.
-2. Navega a la carpeta desordenada que quieres organizar:
-   cd ruta/a/tu/carpeta/desordenada
-3. Ejecuta el script proporcionando su ruta absoluta:
-   python "C:\Ruta\A\Tu\Script\organizador.py"
+### Uso
 
-#### Opción 2: Comando global (Configuración en Windows)
-Si quieres organizar cualquier carpeta simplemente escribiendo el comando 'organizar' en tu terminal, sigue estos pasos:
-1. Crea un archivo llamado 'organizar.bat' en el mismo directorio que tu script de Python con el siguiente código:
-   @echo off
-   python "C:\Ruta\A\Tu\Script\organizador.py"
-2. Abre el menú de inicio de Windows y busca "Variables de entorno".
-3. Haz clic en "Editar las variables de entorno del sistema" y busca la variable "Path".
-4. Agrega la ruta absoluta a la carpeta que contiene tus archivos .bat y .py.
-5. Reinicia tu terminal. ¡Ahora puedes navegar a cualquier carpeta y simplemente escribir 'organizar' para limpiarla!
+Desde la raíz del proyecto:
+
+```bash
+# Previsualizar cambios
+python -m organizador.main "C:\ruta\a\la\carpeta" --dry-run
+
+# Organizar archivos
+python -m organizador.main "C:\ruta\a\la\carpeta"
+
+# Política de conflictos
+python -m organizador.main "C:\ruta\a\la\carpeta" --on-conflict rename
+python -m organizador.main "C:\ruta\a\la\carpeta" --on-conflict skip
+python -m organizador.main "C:\ruta\a\la\carpeta" --on-conflict error
+```
+
+Si no se indica una ruta, se usa el directorio actual.
+
+#### Comando global en Windows
+
+El repositorio incluye `organizar.bat`:
+
+```bat
+@echo off
+python "%~dp0organizador\main.py" %*
+```
+
+Para usar `organizar` desde cualquier carpeta, agrega la carpeta del proyecto a la variable de entorno `Path` de Windows y reinicia la terminal.
+
+```bash
+organizar --dry-run
+organizar "C:\ruta\a\la\carpeta"
+```
+
+### Estructura del proyecto
+
+```text
+organizador/
+  __init__.py
+  classifier.py   # Detección de extensión
+  organizer.py    # Búsqueda de archivos, cálculo de destino y movimiento
+  main.py         # CLI
+tests/
+  test_organizer.py
+```
+
+### Pruebas
+
+```bash
+python -m pytest -q
+```
+
+### Próximos pasos
+
+- Categorías/reglas configurables
+- Registro (logging) e historial de operaciones
+- Soporte para deshacer
+- Empaquetado/instalación con `pip`
 
 ---
 
-**Author / Autor:** [JPDevLab] - V1.0
+**Author / Autor:** JPDevLab
